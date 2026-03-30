@@ -70,7 +70,7 @@ This stage is treated as shared infrastructure across projects rather than a sta
 | 4 | **High-earner, restrained** | High income but relatively low or selective spend. |
 | 5 | **Value** | More price-sensitive customers with lower effective spend. |
 
-![K-means customer segments](./Colab%20Notebooks/4%29%20Clustering.png)
+![K-means customer segments](./Colab%20Notebooks/4%29%20Clustering/Cluster%20Kmean.png)
 
 **Conclusion.** **Five clusters** give a coherent story: **Balanced**, **High-value**, **Young**, **High-earner restrained**, and **Value** segments. **K-means** and **hierarchical** agreement on **k = 5** increases confidence in that granularity. Use **k-means** for scalable scoring and **hierarchical** for dendrogram-based narrative; align marketing and inventory strategies to each segment’s profile.
 
