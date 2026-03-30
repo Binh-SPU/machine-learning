@@ -60,17 +60,19 @@ This stage is treated as shared infrastructure across projects rather than a sta
 
 **Methods.** Both **k-means** and **hierarchical clustering** support **k = 5** segments.
 
-**Suggested segment labels (illustrative).** Names are interpretive; centroids should be verified in the notebook.
+**Suggested segment labels based on the k-means graph.**
 
 | Segment | Working name | Typical interpretation |
 | --- | --- | --- |
-| 1 | **Value-focused** | Moderate income, lower spending score; price-sensitive. |
-| 2 | **Balanced mainstream** | Mid income and mid spending; core retail audience. |
-| 3 | **High earners, restrained** | Higher income but conservative spending; savings-oriented or selective buyers. |
-| 4 | **High-value enthusiasts** | High spending score relative to peers; priority for loyalty and upsell. |
-| 5 | **Young / high-engagement** | Often younger with strong spending score; campaigns and digital channels may resonate. |
+| 1 | **Balanced** | Mid income and mid spending; core, steady customers. |
+| 2 | **High-value** | Higher spending score; key revenue drivers and loyalty targets. |
+| 3 | **Young** | Often younger profiles with evolving income and engagement. |
+| 4 | **High-earner, restrained** | High income but relatively low or selective spend. |
+| 5 | **Value** | More price-sensitive customers with lower effective spend. |
 
-**Conclusion.** **Five clusters** give a coherent story: low-, mid-, and high-spending profiles, plus distinct income–spend mismatches (e.g., high income with low spend). **K-means** and **hierarchical** agreement on **k = 5** increases confidence in that granularity. Use **k-means** for scalable scoring and **hierarchical** for dendrogram-based narrative; align marketing and inventory strategies to each segment’s profile.
+![K-means customer segments](./Colab%20Notebooks/4%29%20Clustering.png)
+
+**Conclusion.** **Five clusters** give a coherent story: **Balanced**, **High-value**, **Young**, **High-earner restrained**, and **Value** segments. **K-means** and **hierarchical** agreement on **k = 5** increases confidence in that granularity. Use **k-means** for scalable scoring and **hierarchical** for dendrogram-based narrative; align marketing and inventory strategies to each segment’s profile.
 
 </details>
 
@@ -83,7 +85,17 @@ This stage is treated as shared infrastructure across projects rather than a sta
 
 **5.2 Eclat — frequent itemsets.** **Eclat** emphasizes **frequent itemsets** (support-focused ordering). The largest frequent sets describe **stable product baskets** suitable for **core bundle** or **subscription box** design. Together, Apriori (rule-oriented) and Eclat (set-oriented) support both **directional recommendations** and **inventory of popular combinations**.
 
-**Conclusion.** Use **lift-ranked rules** for targeted recommendations and **high-support itemsets** for broad basket and stocking decisions.
+**Illustrative top itemsets by lift (from `nlargest`):**
+
+| Left-hand side       | Right-hand side   | Support  | Confidence | Lift   |
+| ---                  | ---               | ---      | ---        | ---    |
+| fromage blanc        | honey             | 0.003200 | 0.272727   | 6.2180 |
+| light cream          | chicken           | 0.004266 | 0.285714   | 5.2787 |
+| parmesan cheese      | frozen vegetables | 0.003066 | 0.234694   | 5.1475 |
+| frozen vegetables    | tomatoes          | 0.009199 | 0.201754   | 5.0278 |
+| shrimp               | frozen vegetables | 0.006266 | 0.222749   | 4.8855 |
+
+**Conclusion.** Use **lift-ranked rules** (such as the pairs in the table above) for targeted recommendations and **high-support itemsets** for broad basket and stocking decisions.
 
 </details>
 
@@ -92,9 +104,9 @@ This stage is treated as shared infrastructure across projects rather than a sta
 
 **Dataset.** The log records **simulated click-through outcomes** for multiple ads (each “round” or row corresponds to a reward for choosing one of several arms). The **reward** is whether the user clicks (1) or not (0). The objective is to **maximize cumulative reward** by learning which ad performs best over time.
 
-**Policy comparison.** **Upper Confidence Bound (UCB)** explores optimistically using confidence bounds; **Thompson Sampling** maintains a Bayesian belief over each arm’s success rate and samples from those beliefs. In repeated runs on this histogram-style CTR setup, **Thompson Sampling** tends to **perform better overall**, converging more smoothly when the true best arm is uncertain and the horizon is long.
+**Policy comparison.** **Upper Confidence Bound (UCB)** explores optimistically using confidence bounds; **Thompson Sampling** maintains a Bayesian belief over each arm’s success rate and samples from those beliefs. On this ten-ad dataset both algorithms quickly concentrate on the **same best-performing ad (the ad with the highest empirical CTR, often labelled Ad 4 in the histogram)**, with **Thompson Sampling** typically achieving a higher cumulative reward.
 
-**Conclusion.** For multi-armed bandit ad selection with binary rewards, **Thompson Sampling** is the preferred default here; **UCC** remains a strong deterministic alternative when interpretability of exploration bonuses is important.
+**Conclusion.** For multi-armed bandit ad selection with binary rewards, **Thompson Sampling** is the preferred default here; **UCB** remains a strong deterministic alternative when interpretability of exploration bonuses is important, and in both cases the learnt policy focuses on the **single best ad** identified from interaction data.
 
 </details>
 
